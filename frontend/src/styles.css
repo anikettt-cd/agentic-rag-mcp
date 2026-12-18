@@ -1,0 +1,66 @@
+:root {
+  --ink: #12343b;
+  --teal: #0f766e;
+  --mist: #eef2f1;
+  --paper: #ffffff;
+  --line: #d3dedc;
+  --marker: #fbe29a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mist); color: var(--ink); font: 16px/1.5 "Source Sans 3", system-ui, sans-serif; }
+header { background: var(--ink); color: var(--paper); padding: 20px max(20px, calc((100% - 1140px) / 2)); }
+h1 { margin: 0; font: 600 1.6rem "Source Serif 4", Georgia, serif; }
+header p { margin: 2px 0 0; opacity: 0.75; }
+main { display: grid; grid-template-columns: 260px minmax(0, 1fr) 340px; gap: 28px; max-width: 1360px; margin: 0 auto; padding: 28px 20px; align-items: start; }
+form { display: flex; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+input { flex: 1; min-width: 0; border: 0; padding: 10px; font: inherit; color: inherit; background: transparent; }
+button { font: inherit; cursor: pointer; color: inherit; }
+form button { background: var(--teal); color: var(--paper); border: 0; border-radius: 8px; padding: 0 24px; font-weight: 600; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid #e0a526; outline-offset: 2px; }
+h2 { font: 600 1.35rem/1.35 "Source Serif 4", Georgia, serif; margin: 32px 0 12px; }
+.answer { white-space: pre-wrap; font: 1.1rem/1.75 "Source Serif 4", Georgia, serif; max-width: 70ch; }
+.cite { background: var(--marker); border: 0; border-radius: 3px; padding: 0 5px; font: 0.85rem "Source Sans 3", sans-serif; }
+.error { color: #9f2d20; }
+.muted { opacity: 0.65; }
+aside { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px 16px; }
+h3 { font-size: 1rem; margin: 16px 0 8px; }
+ol { padding-left: 20px; margin: 0; }
+li::marker { color: var(--teal); font-weight: 700; }
+summary { cursor: pointer; padding: 3px 0; }
+pre { background: var(--mist); padding: 8px; border-radius: 6px; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+blockquote { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid var(--line); font-size: 0.93rem; overflow-wrap: anywhere; }
+blockquote strong { display: block; color: var(--teal); }
+blockquote.active { background: var(--marker); border-color: #e0a526; }
+@media (max-width: 1100px) { main { grid-template-columns: 240px minmax(0, 1fr); } .evidence { grid-column: 1 / -1; } }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+.documents { margin-bottom: 20px; }
+.drop { display: block; position: relative; text-align: center; padding: 18px; border: 2px dashed #a9c0bc; border-radius: 12px; cursor: pointer; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop strong { display: block; color: var(--teal); }
+.drop span { font-size: 0.9rem; opacity: 0.7; }
+.drop.dragging { background: var(--paper); border-color: var(--teal); }
+.drop:focus-within { outline: 3px solid #e0a526; }
+.documents ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.documents li { display: flex; gap: 10px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; overflow-wrap: anywhere; }
+.documents li button { background: none; border: 0; color: #9f2d20; font-size: 0.85rem; padding: 0; }
+
+.library { padding-top: 0; }
+.drop { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 2px dashed var(--line); border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
+.drop input { display: none; }
+.drop strong { color: var(--teal); }
+.drop span { opacity: 0.7; }
+.drop.over, .drop:focus-within { border-color: var(--teal); background: var(--mist); }
+.library ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.library li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.library li input { accent-color: var(--teal); width: 16px; height: 16px; flex: none; }
+.doc { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.9rem; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc .muted { font-size: 0.8rem; }
+.remove { background: none; border: 0; font-size: 1.3rem; line-height: 1; opacity: 0.5; padding: 2px 6px; }
+.remove:hover { opacity: 1; color: #9f2d20; }
+.scope { font-size: 0.85rem; margin: 10px 0 0; }
+.error { white-space: pre-line; }
+.meta { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-size: 0.9rem; }
+.meta button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
+blockquote em { display: block; font-size: 0.82rem; opacity: 0.7; margin-bottom: 2px; }

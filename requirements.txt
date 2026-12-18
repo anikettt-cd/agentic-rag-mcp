@@ -1,0 +1,13 @@
+fastmcp>=4.2,<5
+mcp>=2,<3
+openai>=3,<4
+python-dotenv
+fastapi
+python-multipart
+uvicorn
+pypdf
+python-docx
+numpy
+sentence-transformers
+httpx
+pytest

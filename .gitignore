@@ -1,0 +1,13 @@
+.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.DS_Store
+data/
+# your uploaded documents and anything generated from them
+docs/*
+!docs/.gitkeep
+evaluation/generated_questions.jsonl
+evaluation/results.json
