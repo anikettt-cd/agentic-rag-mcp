@@ -5,9 +5,10 @@ dist/
 __pycache__/
 .pytest_cache/
 .DS_Store
-data/
+# data created at runtime
+backend/data/
 # your uploaded documents and anything generated from them
-docs/*
-!docs/.gitkeep
-evaluation/generated_questions.jsonl
-evaluation/results.json
+backend/docs/*
+!backend/docs/.gitkeep
+backend/evaluation/generated_questions.jsonl
+backend/evaluation/results.json
