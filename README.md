@@ -44,28 +44,28 @@ You need Python 3.11, Node.js 20 or newer, and an API key for any OpenAI-compati
 
 ```bash
 git clone https://github.com/anikettt-cd/agentic-rag-mcp.git
-cd agentic-rag-mcp
+cd agentic-rag-mcp/backend
 python3.11 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt    # installs PyTorch through sentence-transformers, so it is large
 cp .env.example .env               # then add your LLM_API_KEY and LLM_MODEL
 ```
 
-Start the API (terminal 1) and the web UI (terminal 2):
+Start the API (terminal 1, inside `backend/`) and the web UI (terminal 2):
 
 ```bash
 uvicorn api:app --reload
 ```
 
 ```bash
-cd frontend
+cd frontend                        # from the repository root
 npm install
 npm run dev                        # open the address it prints
 ```
 
 The first run downloads the embedding and reranking models (about 150 MB). Restart the API after changing `.env`.
 
-You can also ask from the command line after putting files in `docs/`:
+You can also ask from the command line (inside `backend/`) after putting files in `backend/docs/`:
 
 ```bash
 python mcp_client.py "What does the design say about security?"
@@ -77,7 +77,7 @@ python mcp_client.py "What does the design say about security?"
 2. Tick the documents you want searched.
 3. Ask a question. Click a citation to highlight its source passage, and expand a step to see the tool arguments.
 
-Uploaded PDF and Word files are converted to text and saved in `docs/` as `<name>.pdf.txt` or `<name>.docx.txt`.
+Uploaded PDF and Word files are converted to text and saved in `backend/docs/` as `<name>.pdf.txt` or `<name>.docx.txt`.
 
 ## Configuration
 
@@ -91,7 +91,7 @@ Set these in `.env` (see `.env.example`).
 | `EMBED_MODEL` | Embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
 | `RERANK_MODEL` | Cross-encoder, or `none` to turn reranking off | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
 | `RETRIEVAL_MODE` | `bm25`, `dense`, `hybrid` or `hybrid_rerank` | `hybrid_rerank` |
-| `DOCS_DIR` / `INDEX_DB` | Where documents and the index are stored | `./docs`, `./data/index.db` |
+| `DOCS_DIR` / `INDEX_DB` | Where documents and the index are stored | `backend/docs`, `backend/data/index.db` |
 
 ## API
 
@@ -104,7 +104,7 @@ Set these in `.env` (see `.env.example`).
 
 ## Evaluation
 
-No hand-written test set is needed. Upload your documents, then:
+No hand-written test set is needed. Upload your documents, then run these inside `backend/`:
 
 ```bash
 python -m evaluation.make_questions       # an LLM writes questions from your documents; each is checked against the source text
@@ -119,6 +119,7 @@ Scoring uses plain text matching, not an LLM judge. Generated questions come fro
 ## Tests
 
 ```bash
+cd backend
 pytest
 ```
 
@@ -127,18 +128,20 @@ The test suite covers chunking, fusion, search modes, document scoping, the uplo
 ## Project structure
 
 ```
-api.py            FastAPI app: /ask and document management
-mcp_client.py     MCP client and agent loop
-server.py         FastMCP server with the retrieval tools
-retriever.py      BM25, dense search, RRF fusion, reranking, indexing
-chunker.py        Section-aware chunking
-models.py         Embedding and reranking model loaders
-store.py          SQLite storage for chunks and vectors
-extract.py        Text extraction for PDF and Word uploads
-llm.py            OpenAI-compatible LLM helper
-evaluation/       Question generation, ablation and agent evaluation
-frontend/         React UI (Vite)
-tests/            Test suite
+backend/
+  api.py            FastAPI app: /ask and document management
+  mcp_client.py     MCP client and agent loop
+  server.py         FastMCP server with the retrieval tools
+  retriever.py      BM25, dense search, RRF fusion, reranking, indexing
+  chunker.py        Section-aware chunking
+  models.py         Embedding and reranking model loaders
+  store.py          SQLite storage for chunks and vectors
+  extract.py        Text extraction for PDF and Word uploads
+  llm.py            OpenAI-compatible LLM helper
+  evaluation/       Question generation, ablation and agent evaluation
+  tests/            Test suite
+  docs/             Your uploaded documents (not committed)
+frontend/           React UI (Vite)
 ```
 
 ## Design notes
